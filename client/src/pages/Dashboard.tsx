@@ -1,0 +1,30 @@
+import { Activity, ArrowDownRight, ArrowRight, ArrowUpRight, Bot, CircleHelp, Code2, Copy, Globe2, HardDrive, Info, LayoutDashboard, Layers3, MoreHorizontal, Plus, Server, Settings2, ShieldCheck, Sparkles, Terminal, Zap } from "lucide-react";
+import { toast } from "sonner";
+import { Link } from "wouter";
+import MarketingLayout from "../components/MarketingLayout";
+
+const sideItems = [
+  { href: "/painel", label: "Visão geral", icon: LayoutDashboard },
+  { href: "/bots", label: "Meus bots", icon: Bot },
+  { href: "/sites", label: "Meus sites", icon: Globe2 },
+  { href: "/documentacao", label: "API & docs", icon: Code2 },
+];
+
+export default function Dashboard() {
+  async function copyDemoKey() {
+    try { await navigator.clipboard.writeText("nb_demo_CHAVE_NAO_VALIDA"); toast.success("Chave de exemplo copiada. Não é uma credencial válida."); }
+    catch { toast.error("Não foi possível copiar neste navegador."); }
+  }
+  return <MarketingLayout active="/painel" compact>
+    <div className="console-wrap container-wide">
+      <aside className="console-sidebar"><div className="console-workspace"><span className="workspace-avatar">N</span><div><strong>Meu espaço</strong><small>AMBIENTE DE DEMO</small></div><MoreHorizontal size={17} /></div><span className="console-section-label">WORKSPACE</span><nav className="console-nav">{sideItems.map(({ href, label, icon: Icon }) => <Link key={href} href={href} className={`console-nav-link ${href === "/painel" ? "console-nav-active" : ""}`}><Icon size={17} />{label}</Link>)}</nav><div className="console-side-bottom"><div className="side-help"><CircleHelp size={16} /><span>Precisa de ajuda?</span></div><div className="side-user"><div className="user-avatar">D</div><div><strong>Conta demonstrativa</strong><small>sem login ativo</small></div><Settings2 size={16} /></div></div></aside>
+      <section className="console-main"><div className="console-breadcrumb"><span>Workspace</span><span>/</span><strong>Visão geral</strong><span className="console-breadcrumb-status"><i /> DEMONSTRAÇÃO</span></div><div className="console-welcome"><div><span className="section-kicker">QUARTA-FEIRA, 30 DE DEZEMBRO</span><h1>Seu espaço, <span className="heading-muted">em um só lugar.</span></h1><p>Acompanhe bots, sites e recursos do seu workspace.</p></div><button className="button button-primary button-small" onClick={() => toast("Demonstração: o provisionamento de um novo projeto ainda não está conectado.")}><Plus size={16} /> Novo projeto</button></div>
+        <div className="demo-notice"><Info size={17} /><div><strong>Você está explorando uma demonstração.</strong><span>Projetos, uso de espaço, estado e credenciais abaixo são exemplos; ainda não existe um usuário ou serviço provisionado.</span></div></div>
+        <div className="console-metrics"><article className="metric-card"><div className="metric-top"><span>PROJETOS</span><Layers3 size={17} /></div><div className="metric-number">01 <span>de 01</span></div><div className="metric-bottom"><span className="metric-dot dot-green" />Limite ilustrativo do teste</div></article><article className="metric-card"><div className="metric-top"><span>ESPAÇO USADO</span><HardDrive size={17} /></div><div className="metric-number">64 <span>MB de 100 MB</span></div><div className="metric-progress"><i /></div><div className="metric-bottom">64% do limite demonstrativo</div></article><article className="metric-card"><div className="metric-top"><span>ESTADO DOS SERVIÇOS</span><Activity size={17} /></div><div className="metric-number metric-setup">Em configuração</div><div className="metric-bottom"><span className="metric-dot dot-yellow" />Status de exemplo — sem execução ativa</div></article></div>
+        <div className="console-grid-main"><article className="console-panel project-panel"><div className="panel-heading"><div><span className="section-kicker">SEUS PROJETOS</span><h2>Um começo de exemplo</h2></div><Link href="/bots" className="panel-link">Ver serviços <ArrowRight size={14} /></Link></div><div className="project-row"><div className="project-mark project-mark-site"><Globe2 size={19} /></div><div className="project-info"><strong>meu-primeiro-site</strong><span>Site estático <i /> Atualizado há 2 horas</span></div><span className="project-status status-preview"><i /> Prévia</span><button className="icon-button" aria-label="Mais opções demonstrativas" onClick={() => toast("Ações de projeto ainda não estão conectadas.")}><MoreHorizontal size={18} /></button></div><div className="project-empty"><div className="empty-icon"><Bot size={17} /></div><div><strong>Seu bot pode ser o próximo</strong><span>Explore a área de bots para conhecer o fluxo planejado.</span></div><Link href="/bots" className="text-link">Ver bots <ArrowRight size={14} /></Link></div></article>
+        <article className="console-panel quick-panel"><div className="panel-heading"><div><span className="section-kicker">ACESSO RÁPIDO</span><h2>Continue por aqui</h2></div><Zap size={17} className="panel-heading-icon" /></div><Link href="/documentacao" className="quick-link"><span className="quick-icon"><Code2 size={16} /></span><span><strong>Leia a documentação da API</strong><small>Contrato proposto e exemplos</small></span><ArrowUpRight size={15} /></Link><button className="quick-link quick-link-button" onClick={copyDemoKey}><span className="quick-icon"><Terminal size={16} /></span><span><strong>Copiar chave de exemplo</strong><small>Não é uma chave de acesso válida</small></span><Copy size={15} /></button><Link href="/planos" className="quick-link"><span className="quick-icon"><Sparkles size={16} /></span><span><strong>Comparar planos</strong><small>Valores provisórios</small></span><ArrowUpRight size={15} /></Link></article></div>
+        <div className="console-footer-note"><ShieldCheck size={15} /><span>Autenticação de clientes, armazenamento e execução de workloads ainda não foram conectados.</span><Link href="/documentacao">Entenda o protótipo <ArrowUpRight size={13} /></Link></div>
+      </section>
+    </div>
+  </MarketingLayout>;
+}

@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: nuvembot-panel
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DISCORD_CLIENT_ID
+        sync: false
+      - key: DISCORD_CLIENT_SECRET
+        sync: false
+      - key: DISCORD_REDIRECT_URI
+        sync: false
+      - key: OWNER_DISCORD_ID
+        sync: false
+      - key: DISCLOUD_API_TOKEN
+        sync: false
+      - key: DISCORD_BOT_TOKEN
+        sync: false
